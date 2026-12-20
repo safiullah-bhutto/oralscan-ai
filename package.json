@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch server.ts",
-    "build": "vite build",
+    "build": "npm run build:api && vite build",
     "start": "NODE_ENV=production tsx server.ts",
     "preview": "npm run build && npm run start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "build:api": "esbuild app.ts --bundle --platform=node --format=esm --packages=external --outfile=api/index.js"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",
@@ -27,6 +28,7 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.0"
   }
